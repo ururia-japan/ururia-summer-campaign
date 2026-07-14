@@ -858,6 +858,18 @@
       <input type="text" id="customerName" placeholder="お名前を入力してください">
     </div>
     <div class="input-group">
+      <label>郵便番号</label>
+      <input type="text" id="postalCode" inputmode="numeric" autocomplete="postal-code" placeholder="例）862-0000">
+    </div>
+    <div class="input-group">
+      <label>住所</label>
+      <input type="text" id="addressLine" autocomplete="street-address" placeholder="ご住所を入力してください">
+    </div>
+    <div class="input-group">
+      <label>電話番号</label>
+      <input type="tel" id="phoneNumber" inputmode="tel" autocomplete="tel" placeholder="例）090-1234-5678">
+    </div>
+    <div class="input-group">
       <label>請求書宛名</label>
       <input type="text" id="invoiceName" placeholder="請求書宛名を入力してください">
     </div>
@@ -935,6 +947,9 @@
       <p class="order-form-hidden"><label>入力しないでください: <input name="bot-field"></label></p>
       <input type="hidden" name="サロン名" id="f-salon">
       <input type="hidden" name="ご担当者名" id="f-name">
+      <input type="hidden" name="郵便番号" id="f-postal">
+      <input type="hidden" name="住所" id="f-address">
+      <input type="hidden" name="電話番号" id="f-phone">
       <input type="hidden" name="請求書宛名" id="f-invoice">
       <input type="hidden" name="税抜合計" id="f-total-excl">
       <input type="hidden" name="税込合計" id="f-total-incl">
@@ -1106,8 +1121,11 @@
 
     const salonVal = document.getElementById('salonName').value.trim();
     const nameVal = document.getElementById('customerName').value.trim();
+    const postalVal = document.getElementById('postalCode').value.trim();
+    const addressVal = document.getElementById('addressLine').value.trim();
+    const phoneVal = document.getElementById('phoneNumber').value.trim();
     const invoiceVal = document.getElementById('invoiceName').value.trim();
-    const infoFilled = salonVal && nameVal && invoiceVal;
+    const infoFilled = salonVal && nameVal && postalVal && addressVal && phoneVal && invoiceVal;
 
     if (remaining <= 0 && infoFilled) {
       progressStatus.textContent = '最低注文金額クリア';
@@ -1135,6 +1153,9 @@
   function showConfirmation() {
     const salonName = document.getElementById('salonName').value || '未入力';
     const customerName = document.getElementById('customerName').value || '未入力';
+    const postalCode = document.getElementById('postalCode').value || '未入力';
+    const addressLine = document.getElementById('addressLine').value || '未入力';
+    const phoneNumber = document.getElementById('phoneNumber').value || '未入力';
     const invoiceName = document.getElementById('invoiceName').value || '未入力';
 
     // Date
@@ -1151,6 +1172,18 @@
       <div class="confirm-customer-row">
         <span class="confirm-customer-label">ご担当者</span>
         <span class="confirm-customer-value">${escapeHTML(customerName)}</span>
+      </div>
+      <div class="confirm-customer-row">
+        <span class="confirm-customer-label">郵便番号</span>
+        <span class="confirm-customer-value">${escapeHTML(postalCode)}</span>
+      </div>
+      <div class="confirm-customer-row">
+        <span class="confirm-customer-label">住所</span>
+        <span class="confirm-customer-value">${escapeHTML(addressLine)}</span>
+      </div>
+      <div class="confirm-customer-row">
+        <span class="confirm-customer-label">電話番号</span>
+        <span class="confirm-customer-value">${escapeHTML(phoneNumber)}</span>
       </div>
       <div class="confirm-customer-row">
         <span class="confirm-customer-label">請求書宛名</span>
@@ -1211,6 +1244,9 @@
     // Populate hidden Netlify form fields
     document.getElementById('f-salon').value = salonName;
     document.getElementById('f-name').value = customerName;
+    document.getElementById('f-postal').value = postalCode;
+    document.getElementById('f-address').value = addressLine;
+    document.getElementById('f-phone').value = phoneNumber;
     document.getElementById('f-invoice').value = invoiceName;
     document.getElementById('f-total-excl').value = formatPrice(totalExcl) + '（税抜）';
     document.getElementById('f-total-incl').value = formatPrice(totalIncl) + '（税込）';
@@ -1271,7 +1307,7 @@
   renderProducts();
   recalculate();
 
-  document.querySelectorAll('#salonName, #customerName, #invoiceName').forEach(el => {
+  document.querySelectorAll('#salonName, #customerName, #postalCode, #addressLine, #phoneNumber, #invoiceName').forEach(el => {
     el.addEventListener('input', recalculate);
   });
 </script>
